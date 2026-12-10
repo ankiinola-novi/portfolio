@@ -3,6 +3,22 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, Asterisk, Terminal } from 'lucide-react'
 import { profile } from '../data/profile'
 import { Magnetic } from '../components/Magnetic'
+import { DigitalCore } from '../components/DigitalCore'
+
+// Grouping a few letters together keeps the display font's pair kerning
+// intact while still giving the entrance a measured, left-to-right stagger.
+const NAME_GROUPS = {
+  first: ['HAS', 'NA', 'IN'],
+  second: ['A', 'LI'],
+}
+
+const FALL_SPRING = {
+  type: 'spring',
+  stiffness: 70,
+  damping: 14.5,
+  mass: 1.1,
+  restDelta: 0.45,
+}
 
 const ticker = [
   'React',
@@ -21,6 +37,34 @@ const ticker = [
 
 const easing = [0.22, 1, 0.36, 1]
 
+function FallingWord({ groups, className, baseDelay, fallDistance, reduceMotion }) {
+  return (
+    <span className={className} aria-hidden="true">
+      {groups.map((group, index) => {
+        const delay = baseDelay + index * 0.055
+        return (
+          <motion.span
+            key={`${group}-${index}`}
+            className="hero__letter-group"
+            initial={reduceMotion ? { opacity: 0 } : { y: fallDistance, opacity: 0 }}
+            animate={reduceMotion ? { opacity: 1 } : { y: 0, opacity: 1 }}
+            transition={
+              reduceMotion
+                ? { duration: 0.35, delay: 0.05 }
+                : {
+                    y: { ...FALL_SPRING, delay },
+                    opacity: { duration: 0.55, delay, ease: easing },
+                  }
+            }
+          >
+            {group}
+          </motion.span>
+        )
+      })}
+    </span>
+  )
+}
+
 function OrbitCore() {
   const orbitRef = useRef(null)
   const reduceMotion = useReducedMotion()
@@ -32,11 +76,15 @@ function OrbitCore() {
     const y = (event.clientY - (rect.top + rect.height / 2)) / rect.height
     orbitRef.current.style.setProperty('--orbit-x', `${x * 18}px`)
     orbitRef.current.style.setProperty('--orbit-y', `${y * 18}px`)
+    orbitRef.current.style.setProperty('--core-tilt-x', `${(-y * 12).toFixed(2)}deg`)
+    orbitRef.current.style.setProperty('--core-tilt-y', `${(x * 14).toFixed(2)}deg`)
   }
 
   const reset = () => {
     orbitRef.current?.style.setProperty('--orbit-x', '0px')
     orbitRef.current?.style.setProperty('--orbit-y', '0px')
+    orbitRef.current?.style.setProperty('--core-tilt-x', '0deg')
+    orbitRef.current?.style.setProperty('--core-tilt-y', '0deg')
   }
 
   return (
@@ -74,9 +122,7 @@ function OrbitCore() {
       <div className="orbit__ring orbit__ring--inner" />
 
       <div className="orbit__core">
-        <span className="orbit__core-kicker">SYS / ID</span>
-        <span className="orbit__monogram">HA</span>
-        <span className="orbit__core-meta">CS · DEV · LINUX</span>
+        <DigitalCore />
       </div>
 
       <span className="orbit__node orbit__node--one">
@@ -100,6 +146,10 @@ function OrbitCore() {
 
 export function Hero() {
   const reduceMotion = useReducedMotion()
+  const fallDistance = -Math.max(
+    (typeof window === 'undefined' ? 900 : window.innerHeight) * 1.02,
+    680,
+  )
   const entrance = (delay = 0, distance = 24) =>
     reduceMotion
       ? {}
@@ -134,26 +184,22 @@ export function Hero() {
 
           <h1 className="hero__name" aria-label="Hasnain Ali">
             <span className="hero__line-mask">
-              <motion.span
+              <FallingWord
                 className="hero__name-line"
-                aria-hidden="true"
-                initial={reduceMotion ? false : { y: '108%' }}
-                animate={{ y: 0 }}
-                transition={{ duration: 1.05, delay: 0.18, ease: easing }}
-              >
-                HASNAIN
-              </motion.span>
+                groups={NAME_GROUPS.first}
+                baseDelay={0.2}
+                fallDistance={fallDistance}
+                reduceMotion={reduceMotion}
+              />
             </span>
             <span className="hero__line-mask hero__line-mask--second">
-              <motion.span
+              <FallingWord
                 className="hero__name-line hero__name-line--outline"
-                aria-hidden="true"
-                initial={reduceMotion ? false : { y: '108%' }}
-                animate={{ y: 0 }}
-                transition={{ duration: 1.05, delay: 0.3, ease: easing }}
-              >
-                ALI
-              </motion.span>
+                groups={NAME_GROUPS.second}
+                baseDelay={0.46}
+                fallDistance={fallDistance}
+                reduceMotion={reduceMotion}
+              />
               <motion.span className="hero__name-aside" aria-hidden="true" {...entrance(0.7, 12)}>
                 <span>BUILD</span>
                 <span>BREAK</span>

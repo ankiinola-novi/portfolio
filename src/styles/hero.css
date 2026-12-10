@@ -86,7 +86,7 @@
 
 .hero__meta {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -148,7 +148,7 @@
 
 .hero__line-mask {
   display: block;
-  overflow: hidden;
+  overflow: visible;
   padding-right: 0.06em;
 }
 
@@ -161,6 +161,11 @@
 
 .hero__name-line {
   display: block;
+  white-space: nowrap;
+}
+
+.hero__letter-group {
+  display: inline-block;
   will-change: transform;
 }
 
@@ -496,42 +501,285 @@
 
 .orbit__core {
   position: absolute;
-  inset: 38%;
+  inset: 33%;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(244, 244, 248, 0.13);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* =========================================================
+   DIGITAL CORE
+   ========================================================= */
+
+.digital-core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: perspective(680px) rotateX(var(--core-tilt-x, 0deg)) rotateY(var(--core-tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.85s var(--ease-out);
+}
+
+.digital-core__halo {
+  position: absolute;
+  inset: 11%;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 38% 28%, rgba(155, 140, 255, 0.23), transparent 58%),
-    rgba(13, 15, 22, 0.8);
-  box-shadow:
-    inset 0 0 36px rgba(155, 140, 255, 0.06),
-    0 0 60px rgba(155, 140, 255, 0.07);
-  backdrop-filter: blur(10px);
+    radial-gradient(circle at 50% 44%, rgba(155, 140, 255, 0.3), transparent 46%),
+    radial-gradient(circle at 58% 60%, rgba(100, 216, 232, 0.14), transparent 58%);
+  filter: blur(14px);
+  animation: dc-halo-breathe 5.5s ease-in-out infinite alternate;
 }
 
-.orbit__core-kicker,
-.orbit__core-meta {
-  color: var(--text-3);
-  font-family: var(--font-mono);
-  font-size: clamp(0.28rem, 0.38vw, 0.4rem);
-  letter-spacing: 0.12em;
-  white-space: nowrap;
+.digital-core__sweep {
+  position: absolute;
+  inset: 3%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 288deg,
+    rgba(100, 216, 232, 0.14) 316deg,
+    rgba(155, 140, 255, 0.18) 338deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(circle, transparent 55%, #000 57%, #000 70%, transparent 72%);
+  mask: radial-gradient(circle, transparent 55%, #000 57%, #000 70%, transparent 72%);
+  animation: dc-spin 11s linear infinite;
+  opacity: 0.8;
 }
 
-.orbit__monogram {
-  margin: 0.03em 0;
-  font-size: clamp(2.6rem, 5.2vw, 5.4rem);
-  font-weight: 450;
-  letter-spacing: -0.1em;
-  line-height: 1;
-  background: linear-gradient(135deg, #fff, #c6bdff 52%, #82b6ff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.digital-core__svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px rgba(155, 140, 255, 0.15));
+}
+
+.dc-aura {
+  animation: dc-aura-pulse 6.5s ease-in-out infinite alternate;
+}
+
+.dc-ticks,
+.dc-ring,
+.dc-scan,
+.dc-crystal {
+  transform-box: view-box;
+  transform-origin: 110px 110px;
+}
+
+.dc-ticks {
+  animation: dc-spin 90s linear infinite;
+}
+
+.dc-tick {
+  stroke: rgba(244, 244, 248, 0.15);
+  stroke-width: 0.5;
+}
+
+.dc-tick--major {
+  stroke: rgba(100, 216, 232, 0.35);
+  stroke-width: 0.7;
+}
+
+.dc-ring--outer {
+  animation: dc-spin 58s linear infinite;
+}
+
+.dc-ring--middle {
+  animation: dc-spin-reverse 37s linear infinite;
+}
+
+.dc-wire {
+  fill: none;
+  stroke: url(#dc-edge);
+  stroke-width: 0.65;
+  opacity: 0.5;
+}
+
+.dc-wire--middle {
+  opacity: 0.65;
+  stroke-dasharray: 2 3;
+}
+
+.dc-dashed {
+  fill: none;
+  stroke: rgba(100, 216, 232, 0.2);
+  stroke-width: 0.55;
+  stroke-dasharray: 1 5;
+}
+
+.dc-node {
+  fill: #64d8e8;
+  filter: drop-shadow(0 0 3px rgba(100, 216, 232, 0.65));
+  animation: dc-node-pulse 3.4s ease-in-out infinite alternate;
+}
+
+.dc-node--soft {
+  fill: #9b8cff;
+  filter: drop-shadow(0 0 3px rgba(155, 140, 255, 0.55));
+  animation-delay: -1.7s;
+}
+
+.dc-links line {
+  stroke: url(#dc-edge);
+  stroke-width: 0.4;
+  stroke-dasharray: 1 3;
+  opacity: 0.24;
+}
+
+.dc-scan {
+  animation: dc-spin 14s linear infinite;
+}
+
+.dc-scan__arc {
+  fill: none;
+  stroke: rgba(100, 216, 232, 0.68);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+  stroke-dasharray: 3 19;
+}
+
+.dc-scan__arc--thin {
+  stroke: rgba(155, 140, 255, 0.45);
+  stroke-width: 0.5;
+  stroke-dasharray: 1 13;
+}
+
+.dc-crystal {
+  animation: dc-crystal-breathe 6.5s ease-in-out infinite;
+}
+
+.dc-face {
+  stroke: rgba(244, 244, 248, 0.38);
+  stroke-width: 0.65;
+  animation: dc-face-light 6s ease-in-out infinite;
+}
+
+.dc-face--a {
+  fill: url(#dc-face-a);
+  animation-delay: -0.8s;
+}
+
+.dc-face--b {
+  fill: url(#dc-face-b);
+  animation-delay: -2.2s;
+}
+
+.dc-face--c {
+  fill: url(#dc-face-c);
+  animation-delay: -3.6s;
+}
+
+.dc-face--d {
+  fill: url(#dc-face-d);
+  animation-delay: -4.8s;
+}
+
+.dc-crystal-edge {
+  fill: none;
+  stroke: url(#dc-edge);
+  stroke-width: 1.05;
+}
+
+.dc-crystal-spine {
+  stroke: rgba(244, 244, 248, 0.28);
+  stroke-width: 0.5;
+}
+
+.dc-crystal-inner {
+  fill: rgba(155, 140, 255, 0.07);
+  stroke: rgba(100, 216, 232, 0.42);
+  stroke-width: 0.55;
+}
+
+.dc-nucleus {
+  transform-box: view-box;
+  transform-origin: 110px 110px;
+}
+
+.dc-nucleus__glow {
+  filter: url(#dc-soft-glow);
+  animation: dc-nucleus-pulse 3.8s ease-in-out infinite alternate;
+}
+
+.dc-nucleus__ring {
+  fill: none;
+  stroke: rgba(244, 244, 248, 0.7);
+  stroke-width: 0.65;
+}
+
+.dc-nucleus__dot {
+  fill: #fff;
+  filter: drop-shadow(0 0 4px rgba(100, 216, 232, 0.95));
+}
+
+.dc-sparks circle {
+  fill: #64d8e8;
+  filter: drop-shadow(0 0 2px rgba(100, 216, 232, 0.8));
+  animation: dc-spark 4.2s ease-in-out infinite;
+}
+
+@keyframes dc-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dc-spin-reverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes dc-halo-breathe {
+  from { opacity: 0.55; transform: scale(0.94); }
+  to { opacity: 0.95; transform: scale(1.06); }
+}
+
+@keyframes dc-aura-pulse {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@keyframes dc-node-pulse {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+@keyframes dc-face-light {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes dc-crystal-breathe {
+  0%, 100% { transform: scale(0.975) rotate(-1deg); }
+  50% { transform: scale(1.035) rotate(1.4deg); }
+}
+
+@keyframes dc-nucleus-pulse {
+  from { opacity: 0.65; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes dc-spark {
+  0%, 100% { opacity: 0.08; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digital-core,
+  .digital-core * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .digital-core {
+    transform: none;
+  }
+
+  .hero__letter-group {
+    will-change: auto;
+  }
 }
 
 .orbit__node {
