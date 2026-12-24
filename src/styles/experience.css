@@ -1,0 +1,349 @@
+/* =========================================================
+   Experience — a constellation you can navigate
+   ========================================================= */
+
+.const-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 560px;
+  touch-action: pan-y;
+  cursor: grab;
+  overflow: clip;
+  opacity: 1;
+  transition: opacity 0.24s ease;
+}
+.const-stage:active {
+  cursor: grabbing;
+}
+.const-stage.is-fading {
+  opacity: 0;
+}
+
+.const-stage::before {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(59, 134, 255, 0.06), transparent 65%);
+}
+
+.const-watermark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 12vw, 10rem);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.035);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.const-chart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.const-chart circle,
+.const-chart line {
+  fill: none;
+  stroke: rgba(143, 202, 255, 0.13);
+  stroke-width: 0.18;
+  vector-effect: non-scaling-stroke;
+}
+
+.const-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.const-line {
+  fill: none;
+  stroke: rgba(143, 202, 255, 0.45);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.const-tie {
+  stroke: rgba(233, 241, 255, 0.45);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  transition: opacity 0.3s;
+}
+
+.const-minor-star {
+  fill: rgba(214, 232, 255, 0.75);
+  filter: drop-shadow(0 0 4px rgba(143, 202, 255, 0.9));
+}
+
+.star {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+
+.star-hit {
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 50%;
+}
+
+.star-dot {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 10px rgba(143, 202, 255, 0.9),
+    0 0 24px rgba(143, 202, 255, 0.5);
+  transition: transform 0.4s var(--ease-out);
+  pointer-events: none;
+}
+
+/* four-point twinkle */
+.star-dot::before,
+.star-dot::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  color: rgba(200, 226, 255, 0.9);
+  transition: opacity 0.45s;
+}
+.star-dot::before {
+  width: 1px;
+  height: 40px;
+  margin: -20px 0 0 -0.5px;
+  background: linear-gradient(transparent, currentColor, transparent);
+}
+.star-dot::after {
+  width: 40px;
+  height: 1px;
+  margin: -0.5px 0 0 -20px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+}
+
+.star.on .star-dot {
+  transform: scale(1.5);
+}
+.star.on .star-dot::before,
+.star.on .star-dot::after {
+  opacity: 1;
+}
+
+.star-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: 19ch;
+  transform: translate(var(--lx, 16px), var(--ly, -1.5em));
+  pointer-events: none;
+  transition: transform 0.7s var(--ease-out);
+}
+.star[data-side='right'] .star-label {
+  text-align: left;
+}
+.star[data-side='left'] .star-label {
+  text-align: right;
+}
+
+.star-org {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--fg);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  transition: color 0.35s;
+}
+.star-role {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--fg-soft);
+  line-height: 1.35;
+  margin-top: 0.15rem;
+}
+.star.on .star-org {
+  color: #fff;
+  text-shadow: 0 0 18px rgba(143, 202, 255, 0.8);
+}
+
+/* ---- controls ---- */
+
+.const-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 4vw, 2.6rem);
+  margin-top: 1.4rem;
+}
+
+.const-title {
+  text-align: center;
+  flex: 1 1 auto;
+  min-width: 12ch;
+  max-width: 620px;
+}
+
+.const-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--ink-00);
+  margin: 0;
+  line-height: 1.1;
+  text-shadow: 0 0 40px rgba(180, 214, 255, 0.4);
+}
+
+.const-sub {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  margin: 0.35rem 0 0;
+}
+
+.const-arrow {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(6px);
+  color: var(--ink-10);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    transform 0.3s var(--ease-out);
+}
+.const-arrow:hover {
+  background: rgba(59, 134, 255, 0.35);
+  border-color: var(--accent);
+  transform: scale(1.08);
+}
+
+.const-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.2rem;
+  margin-top: 0.9rem;
+}
+.const-dots button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.const-dots button::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(233, 241, 255, 0.32);
+  transition:
+    background 0.3s,
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s;
+}
+.const-dots button[aria-current='true']::before {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  transform: scale(1.5);
+}
+
+.const-summary {
+  max-width: 58ch;
+  margin: 0.9rem auto 0;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--fg-soft);
+}
+
+@media (max-width: 900px) {
+  .const-stage {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 760px) {
+  .const-stage {
+    aspect-ratio: 5 / 6;
+  }
+  .star-label {
+    max-width: 13ch;
+  }
+  .star-org {
+    font-size: 0.68rem;
+    line-height: 1.2;
+  }
+  .star-role {
+    font-size: 0.54rem;
+    line-height: 1.25;
+    margin-top: 0.1rem;
+  }
+  .const-head {
+    gap: 0.7rem;
+  }
+  .const-name {
+    font-size: 1.25rem;
+  }
+  .const-sub {
+    font-size: 0.48rem;
+    letter-spacing: 0.16em;
+  }
+  .const-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 0.82rem;
+  }
+  .const-summary {
+    font-size: 0.74rem;
+    padding: 0 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .const-stage {
+    transition: none;
+  }
+  .star-label {
+    transition: none;
+  }
+}

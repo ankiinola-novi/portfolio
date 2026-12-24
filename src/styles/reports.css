@@ -1,0 +1,420 @@
+/* =========================================================
+   Reports — a deep space downlink
+   Instrumentation, not another display element: hairlines,
+   mono, one accent.
+   ========================================================= */
+
+.dsn {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg, rgba(143, 202, 255, 0.035), transparent 40%),
+    rgba(5, 8, 18, 0.55);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  overflow: hidden;
+}
+
+/* ---- panel header ---- */
+
+.dsn-head {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 2.5vw, 1.6rem);
+  padding: 0.95rem clamp(1rem, 2.6vw, 1.7rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.dsn-tag {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.dsn-head-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.dsn-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  white-space: nowrap;
+}
+
+.dsn-led {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: dsn-blink 2.4s ease-in-out infinite;
+}
+@keyframes dsn-blink {
+  0%,
+  62%,
+  100% {
+    opacity: 1;
+  }
+  76% {
+    opacity: 0.18;
+  }
+}
+
+/* ---- one packet per row ---- */
+
+.dsn-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(70px, 150px) auto auto;
+  align-items: center;
+  gap: clamp(0.9rem, 2.6vw, 2rem);
+  padding: 1.15rem clamp(1rem, 2.6vw, 1.7rem);
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  transition: background 0.35s ease;
+}
+.dsn-row:first-child {
+  border-top: 0;
+}
+.dsn-head + .dsn-row {
+  border-top: 0;
+}
+
+.dsn-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: 50% 50%;
+  transition: transform 0.4s var(--ease-out);
+}
+a.dsn-row:hover,
+a.dsn-row:focus-visible {
+  background: rgba(143, 202, 255, 0.05);
+}
+a.dsn-row:hover::before,
+a.dsn-row:focus-visible::before {
+  transform: scaleY(1);
+}
+a.dsn-row:focus-visible {
+  outline: none;
+}
+
+.dsn-id {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ink-80);
+  transition: color 0.35s ease;
+}
+a.dsn-row:hover .dsn-id,
+a.dsn-row:focus-visible .dsn-id {
+  color: var(--accent);
+}
+
+.dsn-body {
+  display: block;
+  min-width: 0;
+}
+
+.dsn-name {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #cddffa;
+  transition:
+    color 0.35s,
+    text-shadow 0.35s;
+}
+a.dsn-row:hover .dsn-name,
+a.dsn-row:focus-visible .dsn-name {
+  color: #fff;
+  text-shadow: 0 0 20px rgba(143, 202, 255, 0.7);
+}
+
+.dsn-desc {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--fg-soft);
+  transition:
+    grid-template-rows 0.45s var(--ease-out),
+    opacity 0.3s ease;
+}
+.dsn-desc > span {
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 0.5rem;
+}
+a.dsn-row:hover .dsn-desc,
+a.dsn-row:focus-visible .dsn-desc {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.5s var(--ease-out),
+    opacity 0.45s ease 0.1s;
+}
+
+/* ---- the live trace ---- */
+
+.dsn-wave {
+  display: block;
+  height: 22px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.dsn-wave svg {
+  display: block;
+  width: 200%;
+  height: 100%;
+  animation: dsn-scroll 3.4s linear infinite;
+}
+.dsn-wave polyline {
+  fill: none;
+  stroke: var(--ink-80);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.35s ease;
+}
+a.dsn-row:hover .dsn-wave polyline,
+a.dsn-row:focus-visible .dsn-wave polyline {
+  stroke: var(--accent);
+}
+a.dsn-row:hover .dsn-wave svg,
+a.dsn-row:focus-visible .dsn-wave svg {
+  animation-duration: 1.3s;
+}
+
+@keyframes dsn-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---- signal strength + format ---- */
+
+.dsn-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.42rem;
+}
+
+.dsn-sig {
+  width: 58px;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 4px, transparent 4px 7px);
+}
+.dsn-sig i {
+  display: block;
+  height: 100%;
+  width: var(--sig, 70%);
+  background: repeating-linear-gradient(90deg, var(--accent) 0 4px, transparent 4px 7px);
+  opacity: 0.55;
+  transition:
+    opacity 0.35s ease,
+    filter 0.35s ease;
+}
+a.dsn-row:hover .dsn-sig i,
+a.dsn-row:focus-visible .dsn-sig i {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px rgba(143, 202, 255, 0.8));
+}
+
+.dsn-fmt {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  white-space: nowrap;
+}
+
+/* ---- the action ---- */
+
+.dsn-cta {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s var(--ease-out);
+}
+.dsn-cta i {
+  font-style: normal;
+  display: inline-block;
+  transition: transform 0.45s var(--ease-out);
+}
+a.dsn-row:hover .dsn-cta,
+a.dsn-row:focus-visible .dsn-cta {
+  opacity: 1;
+  transform: none;
+}
+a.dsn-row:hover .dsn-cta i,
+a.dsn-row:focus-visible .dsn-cta i {
+  transform: translateX(4px);
+}
+
+/* ---- empty archive ---- */
+
+.dsn-row--empty {
+  align-items: center;
+  min-height: 192px;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+.dsn-row--empty .dsn-id {
+  padding-top: 0.12rem;
+}
+.dsn-row--empty .dsn-wave {
+  height: 56px;
+}
+.dsn-empty-desc {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--fg-soft);
+  max-width: 62ch;
+  margin-top: 0.45rem;
+}
+.dsn-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.8rem;
+}
+.dsn-channels span {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 0.25rem 0.45rem;
+}
+.dsn-wave--empty svg {
+  animation-duration: 9s;
+}
+.dsn-cta--muted {
+  opacity: 0.45;
+  transform: none;
+  color: var(--fg-faint);
+}
+
+.dsn-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem clamp(1rem, 2.6vw, 1.7rem);
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+@media (hover: none) {
+  .dsn-desc {
+    display: block;
+    opacity: 1;
+  }
+  .dsn-desc > span {
+    display: block;
+    overflow: visible;
+  }
+  .dsn-cta {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 1040px) {
+  .dsn-wave {
+    display: none;
+  }
+  .dsn-row {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .dsn-head {
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+  }
+  .dsn-head-rule {
+    display: none;
+  }
+  .dsn-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.6rem 0.9rem;
+  }
+  .dsn-row--empty {
+    min-height: 0;
+  }
+  .dsn-id {
+    padding-top: 0.12rem;
+  }
+  .dsn-meta {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .dsn-cta {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .dsn-foot {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsn-wave svg {
+    animation: none;
+  }
+  .dsn-led {
+    animation: none;
+  }
+}

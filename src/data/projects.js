@@ -1,304 +1,45 @@
+/**
+ * Project schema
+ * --------------
+ * featured: true  -> rendered as the large flagship project
+ * featured: false -> rendered in the orbiting project grid
+ *
+ * repo / demo: add a real URL when one exists. The UI omits missing links
+ * instead of inventing them.
+ * captures: add real screenshot paths (for example '/shots/editor-01.png')
+ * and the featured preview area will render them.
+ */
 export const projects = [
   {
     id: 'cbz-manga-editor',
-    number: '01',
+    featured: true,
+    index: '01',
     title: 'CBZ Manga Editor',
+    titleLead: 'CBZ',
+    titleRest: 'Manga Editor',
     category: 'Browser tool · Local-first',
-    motif: 'IMPORT / MANAGE / CROP / EXPORT',
+    status: 'Local processing · no uploads',
     summary:
-      'A browser-based CBZ archive editor for importing, managing, cropping, and exporting manga pages without sending files to a server.',
-    overview:
-      'A local-first editing workspace for CBZ archives. The tool is designed around a simple workflow: bring an archive into the browser, inspect its pages, make changes, and export a new archive while keeping the original file untouched.',
-    problem:
-      'CBZ files are convenient containers, but page-level editing usually means unpacking an archive, managing loose images, and rebuilding it afterwards. This project moves that workflow into one browser-based interface.',
-    implementation:
-      'Archive reading and writing are handled in the browser with JSZip, while Cropper.js provides the image-cropping interaction. Files are processed locally rather than being uploaded, and the original archive is preserved during export.',
-    tech: ['HTML', 'CSS', 'JavaScript', 'JSZip', 'Cropper.js'],
+      'A locally running browser-based application for editing and managing CBZ manga and manhua archives.',
+    description:
+      'Import an archive, inspect its pages, remove or crop what you do not need, then export a clean CBZ. Everything happens in the browser, so the files never leave the machine.',
     features: [
-      'CBZ archive import',
-      'Drag-and-drop file handling',
-      'Page thumbnail previews',
-      'Manga page management',
-      'Page deletion',
-      'Interactive image cropping',
-      'CBZ archive export',
-      'Local browser-only processing',
-      'Original file preservation',
+      'Import CBZ archives',
+      'Drag-and-drop file importing',
+      'Preview individual pages',
+      'Delete unwanted pages',
+      'Crop individual pages',
+      'Export edited chapters as CBZ',
+      'Preserve original files',
+      'Overwrite or save as a new file',
+      'Local processing, no cloud uploads',
     ],
-    contributions: [
-      'Designed the browser editing workflow',
-      'Implemented CBZ import and export',
-      'Built page preview and management interactions',
-      'Integrated image cropping into the archive workflow',
-    ],
-    status: 'Current status not published',
+    tech: ['JavaScript', 'HTML', 'CSS', 'Git', 'GitHub', 'OpenCode'],
     repo: null,
     demo: null,
-    accent: '#9B8CFF',
-    accentSecondary: '#64D8E8',
-    visual: 'cbz',
-  },
-  {
-    id: 'wishlist',
-    number: '02',
-    title: 'WISHLIST',
-    category: 'Full-stack platform · Group buying',
-    motif: 'GROUPS / DEALERS / QUOTES / PURCHASE',
-    summary:
-      'A full-stack group buying platform connecting buyers, admins, and dealers through purchasing groups and quotation workflows.',
-    overview:
-      'WISHLIST is a group-buying platform built around the many moving parts of coordinated purchasing: group administration, dealer participation, quotations, revisions, and purchase management. The interface brings these workflows into role-focused dashboards.',
-    problem:
-      'Group purchasing involves several parties and a lot of coordination. Buyers need eligible groups, dealers need a clear quotation path, and administrators need visibility across requests, revisions, and purchases.',
-    implementation:
-      'The application uses a React frontend with an Express and Node.js API layer, backed by MongoDB. REST endpoints connect the admin and dealer interfaces to group, quotation, and purchase data.',
-    tech: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'JavaScript', 'REST APIs'],
-    features: [
-      'Admin group management',
-      'Quotation monitoring',
-      'Purchase management',
-      'Dealer verification',
-      'Eligible group discovery',
-      'Dealer quotations',
-      'Revision workflows',
-      'Admin and dealer dashboards',
-      'API-driven data flows',
-    ],
-    contributions: [
-      'Developed admin and dealer dashboard areas',
-      'Worked across frontend and backend integration',
-      'Implemented group, quotation, and purchase flows',
-      'Coordinated API integration with the MongoDB data layer',
-    ],
-    status: 'Current status not published',
-    repo: null,
-    demo: null,
-    accent: '#6C9EFF',
-    accentSecondary: '#9B8CFF',
-    visual: 'wishlist',
-  },
-  {
-    id: 'deeplens',
-    number: '03',
-    title: 'DEEPLENS',
-    category: 'Document intelligence · Backend',
-    motif: 'INGEST / ANALYSE / COMPOSE / REPORT',
-    summary:
-      'A document-oriented application for processing PDFs and generating customizable analytical reports.',
-    overview:
-      'DEEPLENS focuses on the path from a PDF to a useful report. The backend handles document processing, stores application data, and composes report output that can be adjusted to different presentation needs.',
-    problem:
-      'Extracting something useful from document-heavy material is slow when the work stays manual. A structured backend can process the source, preserve the results, and shape them into a readable report.',
-    implementation:
-      'The backend is written in TypeScript and uses Zod for environment validation, MongoDB for persistence, and PDF processing utilities for document handling. Report generation and customization sit on top of that pipeline.',
-    tech: ['TypeScript', 'Node.js', 'MongoDB', 'Zod', 'PDF processing'],
-    features: [
-      'PDF document processing',
-      'Environment validation',
-      'MongoDB data integration',
-      'Analytical report generation',
-      'Customizable report output',
-      'Backend-oriented document workflow',
-    ],
-    contributions: [
-      'Developed backend application flows',
-      'Implemented environment validation',
-      'Integrated MongoDB',
-      'Built PDF processing and report-generation paths',
-      'Worked on report customization',
-    ],
-    status: 'Current status not published',
-    repo: null,
-    demo: null,
-    accent: '#64D8E8',
-    accentSecondary: '#6C9EFF',
-    visual: 'deeplens',
-  },
-  {
-    id: 'sourceiq',
-    number: '04',
-    title: 'SOURCEIQ',
-    category: 'AI search · Vector retrieval',
-    motif: 'EMBED / INDEX / RETRIEVE / RANK',
-    summary:
-      'A semantic search and document intelligence project exploring embeddings, vector indexing, and similarity-based retrieval.',
-    overview:
-      'SOURCEIQ investigates how documents can be found by meaning rather than exact keywords. It combines generated embeddings with a vector index and a search interface for exploring semantically related material.',
-    problem:
-      'Keyword search misses relevant documents when the wording differs. Semantic retrieval addresses that gap by representing documents as embeddings and comparing them in vector space.',
-    implementation:
-      'Documents are embedded with BAAI/bge-small-en-v1.5 and stored with MongoDB Atlas vector search. Retrieval uses cosine similarity, with supporting database configuration and administrative metrics around the search workflow.',
-    tech: ['MongoDB Atlas', 'Node.js', 'Vector Search', 'BAAI/bge-small-en-v1.5'],
-    features: [
-      'Document embeddings',
-      'Semantic search',
-      'Vector indexing',
-      'Cosine similarity retrieval',
-      'Atlas database configuration',
-      'Administrative metrics',
-    ],
-    contributions: [
-      'Configured the vector search data layer',
-      'Worked with document embeddings',
-      'Implemented semantic retrieval concepts',
-      'Built supporting metrics and admin views',
-    ],
-    status: 'Current status not published',
-    repo: null,
-    demo: null,
-    accent: '#B7F171',
-    accentSecondary: '#64D8E8',
-    visual: 'sourceiq',
-  },
-  {
-    id: 'nextip',
-    number: '05',
-    title: 'NEXTIP',
-    category: 'University productivity · Full-stack',
-    motif: 'PLAN / SCHEDULE / NOTE / ATTACH',
-    summary:
-      'A university productivity application for timetables, subjects, scheduling, notes, and attachments.',
-    overview:
-      'NEXTIP brings the recurring details of university life into one dashboard: what classes are coming up, which subject each session belongs to, and the notes or files connected to them.',
-    problem:
-      'Timetables, subject material, and notes tend to live in separate places. NEXTIP gives them a shared structure so a student can move from a weekly view into the details of a specific class.',
-    implementation:
-      'A Node.js and Express backend exposes the application data through an API, with MongoDB Atlas for persistence. The frontend provides weekly and monthly timetable views, subject pages, notes, and attachments.',
-    tech: ['Node.js', 'Express.js', 'MongoDB Atlas', 'Frontend web technologies'],
-    features: [
-      'Academic timetable management',
-      'Weekly scheduling view',
-      'Monthly scheduling view',
-      'Subject information',
-      'Notes',
-      'File attachments',
-      'Backend API integration',
-    ],
-    contributions: [
-      'Developed the timetable data model and views',
-      'Built subject, notes, and attachment flows',
-      'Integrated the frontend with the Express API',
-      'Worked with MongoDB Atlas persistence',
-    ],
-    status: 'Current status not published',
-    repo: null,
-    demo: null,
-    accent: '#FFB86B',
-    accentSecondary: '#9B8CFF',
-    visual: 'nextip',
-  },
-  {
-    id: 'linux-customization',
-    number: '06',
-    title: 'LINUX ENVIRONMENT CUSTOMIZATION',
-    category: 'Systems playground · Linux',
-    motif: 'DISTROS / DESKTOPS / SHELLS / TOOLING',
-    summary:
-      'Hands-on exploration of Linux distributions, desktop environments, shells, and package management through customization.',
-    overview:
-      'A continuing playground for learning how a Linux system fits together. Different distributions, desktop configurations, shells, and package workflows are tried, adjusted, and compared.',
-    problem:
-      'The fastest way to understand an operating system is to change it, break it carefully, and reconstruct it. Customization makes those layers visible: the desktop, the shell, the package manager, and the system underneath.',
-    implementation:
-      'Experimentation across CachyOS, Arch Linux, Fedora, NixOS, EndeavourOS, Garuda Linux, and Alpine Linux, with KDE Plasma, Bash, and Fish as part of the working environment. Package tooling includes Pacman, Paru, and DNF.',
-    tech: [
-      'CachyOS',
-      'Arch Linux',
-      'Fedora',
-      'NixOS',
-      'EndeavourOS',
-      'Garuda Linux',
-      'Alpine Linux',
-      'KDE Plasma',
-      'Bash',
-      'Fish',
-    ],
-    features: [
-      'Desktop environment customization',
-      'Terminal and shell configuration',
-      'Package management workflows',
-      'Distribution comparison',
-      'System troubleshooting',
-    ],
-    contributions: [
-      'Explored multiple Linux distributions',
-      'Customized KDE Plasma environments',
-      'Worked with Bash and Fish',
-      'Used Pacman, Paru, and DNF package workflows',
-    ],
-    status: 'Personal exploration · details to be updated',
-    repo: null,
-    demo: null,
-    accent: '#64D8E8',
-    accentSecondary: '#9B8CFF',
-    visual: 'linux',
-  },
-  {
-    id: 'os-exploration',
-    number: '07',
-    title: 'OPERATING SYSTEM EXPLORATION',
-    category: 'Virtualization · Systems',
-    motif: 'SPIN UP / INSTALL / INSPECT / COMPARE',
-    summary:
-      'Virtualization experiments for installing, running, and comparing operating systems in isolated environments.',
-    overview:
-      'A collection of virtual machines and system experiments used to understand operating system installation, configuration, and behavior without dedicating a physical machine to every idea.',
-    problem:
-      'Testing an operating system usually means risking a working machine. Virtualization makes it possible to isolate an experiment, observe what happens, and start over cleanly.',
-    implementation:
-      'Virtual environments are created with VirtualBox, QEMU, and GNOME Boxes. The focus is on the practical loop of preparing an image, installing a system, configuring it, and documenting how it behaves.',
-    tech: ['VirtualBox', 'QEMU', 'GNOME Boxes'],
-    features: [
-      'Virtual machine setup',
-      'Operating system installation',
-      'Isolated system experiments',
-      'Cross-distribution comparison',
-      'Environment snapshot workflows',
-    ],
-    contributions: [
-      'Configured virtual machines across multiple tools',
-      'Installed and explored different operating systems',
-      'Compared environments and system behavior',
-    ],
-    status: 'Personal exploration · details to be updated',
-    repo: null,
-    demo: null,
-    accent: '#C0A7FF',
-    accentSecondary: '#6C9EFF',
-    visual: 'os',
-  },
-  {
-    id: 'networking-dns',
-    number: '08',
-    title: 'NETWORKING AND DNS',
-    category: 'Academic networking · Infrastructure',
-    motif: 'TOPOLOGY / ROUTING / RESOLVE / TEST',
-    summary:
-      'Academic networking exercises covering topology, addressing, switches, servers, and DNS configuration.',
-    overview:
-      'A practical networking study built in Cisco Packet Tracer. Small topologies are assembled, addressed, and tested, with DNS as a central service to configure and resolve.',
-    problem:
-      'Networking concepts become much clearer when packets have somewhere to travel. Simulated topologies make it possible to see how devices, addressing, and services depend on one another.',
-    implementation:
-      'Cisco Packet Tracer is used to assemble PCs, switches, servers, and DNS services into working topologies. Configuration exercises cover connectivity and name resolution.',
-    tech: ['Cisco Packet Tracer', 'DNS'],
-    features: [
-      'Network topology design',
-      'PC, switch, and server configuration',
-      'DNS service configuration',
-      'Connectivity testing',
-      'Name resolution exercises',
-    ],
-    contributions: [
-      'Built simulated network topologies',
-      'Configured devices and DNS services',
-      'Tested connectivity and name resolution',
-    ],
-    status: 'Academic exercise · details to be updated',
-    repo: null,
-    demo: null,
-    accent: '#FF8FA3',
-    accentSecondary: '#FFB86B',
-    visual: 'network',
+    captures: [],
   },
 ]
+
+export const featuredProject = projects.find((project) => project.featured) ?? null
+export const otherProjects = projects.filter((project) => !project.featured)

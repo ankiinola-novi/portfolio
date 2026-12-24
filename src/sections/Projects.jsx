@@ -1,49 +1,64 @@
-import { ArrowDownRight } from 'lucide-react'
-import { projects } from '../data/projects'
-import { ProjectCarousel } from '../components/ProjectCarousel'
-import { Reveal } from '../components/Reveal'
+import { featuredProject, otherProjects } from '../data/projects'
+import { ProjectFeature } from '../components/ProjectFeature'
+
+function ProjectOrbit({ project }) {
+  return (
+    <article className="orbit-card">
+      <div className="orbit-visual" aria-hidden="true">
+        <span className="orbit-ring" />
+        <span className="orbit-planet" />
+      </div>
+      <h3 className="orbit-name">{project.title}</h3>
+      <p className="orbit-desc">{project.summary}</p>
+      {project.tech?.length > 0 && (
+        <ul className="orbit-tech">
+          {project.tech.map((tech) => (
+            <li key={tech}>{tech}</li>
+          ))}
+        </ul>
+      )}
+      {(project.repo || project.demo) && (
+        <div className="orbit-links">
+          {project.repo && (
+            <a href={project.repo} target="_blank" rel="noreferrer">
+              Repository ↗
+            </a>
+          )}
+          {project.demo && (
+            <a href={project.demo} target="_blank" rel="noreferrer">
+              Live demo ↗
+            </a>
+          )}
+        </div>
+      )}
+    </article>
+  )
+}
 
 export function Projects() {
   return (
-    <section id="projects" className="section projects">
-      <div className="container">
-        <div className="section-topline">
-          <span className="eyebrow">
-            <span>02</span> PROJECTS / SELECTED WORK
-          </span>
-          <span className="section-topline__note">HORIZONTAL INDEX · 08 ENTRIES</span>
-        </div>
+    <section className="section" id="projects">
+      <h2 className="section-title reveal">Projects</h2>
 
-        <div className="projects__heading">
-          <Reveal>
-            <h2>
-              Selected <span className="serif">work</span>
-              <sup>{String(projects.length).padStart(2, '0')}</sup>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.1} className="projects__heading-side">
-            <p>
-              Applications, experiments, and systems work. Each entry opens into the thinking,
-              implementation, and the parts I actually touched.
-            </p>
-            <span>
-              <ArrowDownRight size={15} /> OPEN A CASE STUDY
-            </span>
-          </Reveal>
-        </div>
+      {featuredProject && <ProjectFeature project={featuredProject} />}
 
-        <ProjectCarousel />
-
-        <div className="projects__footnote">
-          <span>NOTE / VISUALS</span>
-          <p>
-            All project previews are custom illustrative interfaces built for this portfolio. They
-            are not presented as product screenshots, and no project metrics or user counts are
-            invented.
-          </p>
-          <span className="projects__footnote-mark">PROJECT INDEX / 2026</span>
+      {otherProjects.length > 0 ? (
+        <div className="orbit-grid">
+          {otherProjects.map((project) => (
+            <ProjectOrbit key={project.id} project={project} />
+          ))}
         </div>
-      </div>
+      ) : (
+        <div className="future-slot reveal">
+          <div className="future-visual" aria-hidden="true">
+            <span className="future-ring" />
+            <span className="future-planet" />
+            <span className="future-moon" />
+          </div>
+          <p className="future-kicker">Next launch</p>
+          <p className="future-note">More projects will enter orbit here as they are completed.</p>
+        </div>
+      )}
     </section>
   )
 }

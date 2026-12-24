@@ -1,40 +1,46 @@
-import { Atmosphere } from './components/Atmosphere'
+import { useCallback, useState } from 'react'
+import { CosmicSky } from './components/CosmicSky'
 import { CustomCursor } from './components/CustomCursor'
 import { Navbar } from './components/Navbar'
-import { ScrollProgress } from './components/ScrollProgress'
-import { Hero } from './sections/Hero'
+import { Preloader } from './components/Preloader'
+import { ScrollRail } from './components/ScrollRail'
+import { useReveal } from './hooks/useReveal'
 import { About } from './sections/About'
-import { Projects } from './sections/Projects'
-import { Skills } from './sections/Skills'
-import { Linux } from './sections/Linux'
-import { Journey } from './sections/Journey'
-import { Education } from './sections/Education'
-import { Philosophy } from './sections/Philosophy'
-import { Contact } from './sections/Contact'
+import { Experience } from './sections/Experience'
 import { Footer } from './sections/Footer'
+import { Hero } from './sections/Hero'
+import { Projects } from './sections/Projects'
+import { Reports } from './sections/Reports'
+import { Skills } from './sections/Skills'
 
 export default function App() {
+  const [ready, setReady] = useState(false)
+  const handleReady = useCallback(() => setReady(true), [])
+  useReveal()
+
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Atmosphere />
+
+      <CosmicSky />
+      <div className="vignette" aria-hidden="true" />
       <CustomCursor />
-      <ScrollProgress />
+      <ScrollRail />
       <Navbar />
+
       <main id="main">
-        <Hero />
+        <Hero ready={ready} />
         <About />
         <Projects />
+        <Reports />
+        <Experience />
         <Skills />
-        <Linux />
-        <Journey />
-        <Education />
-        <Philosophy />
-        <Contact />
       </main>
+
       <Footer />
+      <Preloader onDone={handleReady} />
     </>
   )
 }

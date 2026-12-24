@@ -1,8 +1,14 @@
-# Hasnain Ali — Interactive Portfolio
+# Novisor — Portfolio
 
-A single-page developer portfolio built with React, Vite, Framer Motion, Lucide, and Tailwind CSS.
+A single-page personal portfolio built with React and Vite. The visual language is a deep-space editorial system: a continuous animated starfield, Instrument Serif display type, JetBrains Mono instrument labels, and Inter Tight for reading.
 
-The interface is intentionally dark, editorial, and motion-led. Project previews are original HTML/CSS/SVG illustrations; they are not application screenshots.
+## Sections
+
+- **About** — a signal plate and a concise record.
+- **Projects** — the CBZ Manga Editor as the featured project, with a data-driven orbit for future work.
+- **Reports** — a standby downlink archive. It renders a designed empty state until real documents exist.
+- **Experience** — a constellation you can navigate with arrows, dots, swipe, or the keyboard.
+- **Skills** — a filterable, draggable sphere of tags.
 
 ## Run locally
 
@@ -20,28 +26,33 @@ npm run build
 npm run preview
 ```
 
-## Personal details to add
+## Content
 
-Real contact details and links are intentionally not invented. Add them in `src/data/profile.js`:
+All content lives in `src/data/`:
 
-```js
-email: null,
-github: null,
-linkedin: null,
-location: null,
-```
+- `profile.js` — name, tagline, about record, navigation.
+- `projects.js` — featured and future projects. Add real `repo`, `demo`, and `captures` values when they exist.
+- `reports.js` — empty until real reports are added.
+- `journey.js` — experience entries and their constellation formations.
+- `skills.js` — categories and tags used by the sphere and filters.
 
-The contact form is frontend-only. It does not claim to send a message. If an email address is added, submitting the form opens a prepared `mailto:` draft in the visitor's email client.
+Nothing is invented in the UI: missing repository links are omitted, and the reports archive stays in standby until documents are supplied.
 
-Project repository and demo links are also left empty in `src/data/projects.js` until real URLs exist.
+Real documents belong in `public/reports/`. Screenshots belong in `public/shots/` (or any public path) and are referenced from `src/data/projects.js`.
 
 ## Structure
 
 ```text
 src/
-  components/   navigation, carousel, modal, project artwork, skills, terminal
-  data/         profile, projects, skills, journey and academic information
-  hooks/        active-section tracking
-  sections/     hero, about, projects, skills, linux, journey, education, philosophy, contact
-  styles/       design tokens, layout, and section styles
+  components/   sky, cursor, preloader, navbar, rail, project feature/preview, porthole
+  data/         profile, projects, reports, journey, skills
+  hooks/        reduced-motion, reveal sweep
+  sections/     hero, about, projects, reports, experience, skills, footer
+  styles/       tokens/layout plus one stylesheet per section
 ```
+
+## Notes
+
+- The starfield is Canvas 2D with four depth layers, scroll and pointer parallax, twinkle, meteors, DPR handling, reduced-motion support, and cleanup on unmount.
+- The custom reticle cursor only appears on fine pointers.
+- `prefers-reduced-motion` removes the preloader, parallax, and long transitions.

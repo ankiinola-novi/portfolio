@@ -1,141 +1,96 @@
-export const journey = [
+/**
+ * Experience is presented as a constellation you can navigate.
+ * Each entry carries its own star formation; `stars` are the labelled points,
+ * `companions` are the fainter stars that complete the figure.
+ * Coordinates are normalised (0-1) inside the stage.
+ */
+export const experience = [
   {
-    index: '01',
-    title: 'Programming fundamentals',
-    label: 'FOUNDATIONS',
-    icon: 'Braces',
-    text: 'Learning how code becomes logic: variables, control flow, functions, data structures, and the habits of reading an error instead of guessing around it.',
-    tags: ['Python', 'C++', 'JavaScript', '8086 Assembly'],
+    id: 'software',
+    title: 'Independent Software Development',
+    period: 'Ongoing',
+    constellation: 'Orion',
+    summary:
+      'Building complete tools on my own, from the first interface sketch to the archive logic underneath. The CBZ Manga Editor is the current centre of gravity.',
+    stars: [
+      { x: 0.1, y: 0.1, label: 'CBZ Manga Editor', note: 'local-first browser tool' },
+      { x: 0.685, y: 0.149, label: 'JavaScript · HTML · CSS', note: 'the web stack' },
+      { x: 0.549, y: 0.461, label: 'Git · GitHub · OpenCode', note: 'workflow' },
+      { x: 0.237, y: 0.9, label: 'Solo, end to end', note: 'design to export' },
+    ],
+    lines: [
+      [0, 1],
+      [1, 2],
+      [2, 3],
+    ],
+    companions: [
+      [0.471, 0.503],
+      [0.374, 0.538],
+      [0.9, 0.831],
+    ],
   },
   {
-    index: '02',
-    title: 'Full-stack development',
-    label: 'BUILDING FOR THE WEB',
-    icon: 'Layers',
-    text: 'Connecting an interface to real data: React components on the front, Express services in the middle, and the small decisions that make an application feel coherent.',
-    tags: ['React.js', 'Node.js', 'Express.js', 'REST APIs'],
+    id: 'linux',
+    title: 'Linux and Operating System Exploration',
+    period: 'Ongoing',
+    constellation: 'Cassiopeia',
+    summary:
+      'Using Linux as both a daily environment and a laboratory: distributions, desktops, shells, package managers, and the system underneath.',
+    stars: [
+      { x: 0.1, y: 0.1, label: 'CachyOS', note: 'daily driver' },
+      { x: 0.314, y: 0.486, label: 'Arch ecosystem', note: 'pacman · paru' },
+      { x: 0.664, y: 0.9, label: 'KDE Plasma', note: 'desktop' },
+      { x: 0.9, y: 0.606, label: 'Bash · Fish', note: 'shells' },
+    ],
+    lines: [
+      [0, 1],
+      [1, 2],
+      [2, 3],
+    ],
+    companions: [[0.534, 0.43]],
   },
   {
-    index: '03',
-    title: 'Database & backend engineering',
-    label: 'STATE & STRUCTURE',
-    icon: 'Database',
-    text: 'Working with schemas, persistence, APIs, and the architecture behind an application. MongoDB and backend work turned individual screens into systems.',
-    tags: ['MongoDB', 'MongoDB Atlas', 'TypeScript', 'API integration'],
+    id: 'projects',
+    title: 'Personal Development Projects',
+    period: 'Ongoing',
+    constellation: 'Ursa Major',
+    summary:
+      'Small experiments that turn into practical software: browser tools, interface studies, visual work, and machines set up to be broken safely.',
+    stars: [
+      { x: 0.889, y: 0.1, label: 'Browser applications', note: 'practical tools' },
+      { x: 0.899, y: 0.446, label: 'Graphic design', note: 'Photoshop' },
+      { x: 0.545, y: 0.403, label: 'Computer hardware', note: 'hands-on' },
+      { x: 0.1, y: 0.9, label: 'Virtualization', note: 'test environments' },
+    ],
+    lines: [
+      [0, 1],
+      [1, 2],
+      [2, 3],
+    ],
+    companions: [
+      [0.647, 0.618],
+      [0.356, 0.472],
+      [0.21, 0.538],
+    ],
   },
   {
-    index: '04',
-    title: 'AI-related technologies',
-    label: 'SEARCH BY MEANING',
-    icon: 'Sparkles',
-    text: 'Exploring embeddings, vector indexes, and semantic retrieval. Understanding what a similarity score represents, and where semantic search is actually useful.',
-    tags: ['Embeddings', 'Vector Search', 'Semantic Search', 'BAAI/bge-small-en-v1.5'],
-  },
-  {
-    index: '05',
-    title: 'Linux & operating systems',
-    label: 'THE ENVIRONMENT',
-    icon: 'Terminal',
-    text: 'Using Linux as a daily environment and a laboratory: distributions, desktop configuration, shells, package managers, permissions, and the system beneath the desktop.',
-    tags: ['Arch Linux', 'Fedora', 'NixOS', 'KDE Plasma', 'Bash', 'Fish'],
-  },
-  {
-    index: '06',
-    title: 'Virtualization',
-    label: 'ISOLATED MACHINES',
-    icon: 'Boxes',
-    text: 'Spinning up machines to install, inspect, and compare operating systems. Virtual environments make it safe to test an idea and start again.',
-    tags: ['VirtualBox', 'QEMU', 'GNOME Boxes'],
-  },
-  {
-    index: '07',
-    title: 'Networking',
-    label: 'CONNECTIONS & NAMES',
-    icon: 'Network',
-    text: 'Building small topologies, addressing devices, and configuring services. Learning how a packet moves and how DNS turns a name into somewhere to go.',
-    tags: ['Cisco Packet Tracer', 'DNS', 'Network topology'],
-  },
-  {
-    index: '08',
-    title: 'Independent projects',
-    label: 'PUTTING IT TOGETHER',
-    icon: 'Rocket',
-    text: 'Turning separate interests into complete things: browser tools, full-stack platforms, document pipelines, semantic search, productivity apps, and system experiments.',
-    tags: ['CBZ Manga Editor', 'WISHLIST', 'DEEPLENS', 'SOURCEIQ', 'NEXTIP'],
-  },
-]
-
-export const academicKnowledge = [
-  {
-    index: '01',
-    title: 'Programming Fundamentals',
-    short: 'The grammar of computation',
-    description:
-      'Control flow, functions, data, and the practice of turning a problem into small executable steps.',
-    concepts: ['Logic', 'Functions', 'Data', 'Problem solving'],
-  },
-  {
-    index: '02',
-    title: 'Object-Oriented Programming',
-    short: 'Modelling with objects',
-    description:
-      'Classes, objects, encapsulation, inheritance, and composition as ways to structure larger programs.',
-    concepts: ['Classes', 'Encapsulation', 'Inheritance', 'Composition'],
-  },
-  {
-    index: '03',
-    title: 'Data Structures & Algorithms',
-    short: 'Choosing the right shape',
-    description:
-      'Arrays, lists, trees, graphs, searching, sorting, complexity, and the trade-offs behind a solution.',
-    concepts: ['Complexity', 'Trees', 'Graphs', 'Searching'],
-  },
-  {
-    index: '04',
-    title: 'Operating Systems',
-    short: 'The machine as a manager',
-    description:
-      'Processes, threads, scheduling, memory, file systems, and the abstractions between software and hardware.',
-    concepts: ['Processes', 'Memory', 'Scheduling', 'File systems'],
-  },
-  {
-    index: '05',
-    title: 'Computer Architecture',
-    short: 'What the machine executes',
-    description:
-      'Instruction sets, registers, memory hierarchy, datapaths, and how a processor turns instructions into work.',
-    concepts: ['CPU', 'Registers', 'Memory hierarchy', 'Datapath'],
-  },
-  {
-    index: '06',
-    title: '8086 Assembly',
-    short: 'Closer to the metal',
-    description:
-      'Registers, addressing modes, instructions, and low-level program flow on the 8086 architecture.',
-    concepts: ['Registers', 'Addressing', 'Instructions', 'Low level'],
-  },
-  {
-    index: '07',
-    title: 'Database Management Systems',
-    short: 'Data with guarantees',
-    description:
-      'Relational and document models, schemas, queries, indexing, transactions, and data integrity.',
-    concepts: ['Schemas', 'Queries', 'Indexes', 'Transactions'],
-  },
-  {
-    index: '08',
-    title: 'Computer Networks',
-    short: 'Systems in conversation',
-    description:
-      'Layers, protocols, addressing, routing, and the infrastructure that lets separate machines exchange data.',
-    concepts: ['TCP/IP', 'Routing', 'Layers', 'DNS'],
-  },
-  {
-    index: '09',
-    title: 'Linux Fundamentals',
-    short: 'Working from the shell',
-    description:
-      'The command line, filesystem hierarchy, permissions, processes, package management, and shell tooling.',
-    concepts: ['Shell', 'Permissions', 'Processes', 'Packages'],
+    id: 'studies',
+    title: 'Computer Science Studies',
+    period: 'Ongoing',
+    constellation: 'Perseus',
+    summary:
+      'The academic layer: how programs are structured, how operating systems schedule and allocate, and what the processor actually executes.',
+    stars: [
+      { x: 0.9, y: 0.1, label: 'Operating systems', note: 'processes · memory' },
+      { x: 0.609, y: 0.315, label: 'Computer architecture', note: 'the machine below' },
+      { x: 0.328, y: 0.439, label: 'Python · C++', note: 'core languages' },
+      { x: 0.1, y: 0.9, label: '8086 Assembly', note: 'closer to the metal' },
+    ],
+    lines: [
+      [0, 1],
+      [1, 2],
+      [2, 3],
+    ],
+    companions: [[0.852, 0.844]],
   },
 ]
